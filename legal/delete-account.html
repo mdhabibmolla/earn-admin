@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sotota Earn - Delete account / অ্যাকাউন্ট মুছুন</title>
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Sotota Earn - অ্যাকাউন্ট মুছুন / Delete account</h1>
+  <p class="meta">Sotota Earn · <a href="mailto:sototaearn@gmail.com">sototaearn@gmail.com</a></p>
+</header>
+
+<section class="doc">
+<h2>কী মুছে যাবে / What is deleted</h2>
+<p lang="bn">প্রোফাইল (নাম, ইমেইল, ছবি), সব পয়েন্ট ও পয়েন্ট হিস্ট্রি, লিডারবোর্ড, রেফার কোড, সাপোর্ট মেসেজ ও লগইন অ্যাকাউন্ট। এটি স্থায়ী; জমানো পয়েন্টের টাকা দেওয়া হবে না।</p>
+<p lang="en">Your profile (name, email, photo), all points and history, leaderboard row, referral code, support messages and the login account. This is permanent; saved points are not paid out.</p>
+<h2>কী রাখা হবে / What is kept</h2>
+<p lang="bn">টাকা তোলার রেকর্ড (নম্বরসহ) হিসাব ও জালিয়াতি ঠেকাতে এবং হ্যাশ করা ডিভাইস আইডি। এর ফলে ওই ফোনে পরে নতুন অ্যাকাউন্ট খোলা যাবে না। এগুলো মুছতে চাইলে <a href="mailto:sototaearn@gmail.com">sototaearn@gmail.com</a>-এ লিখুন। <a href="privacy.html">প্রাইভেসি পলিসি</a>।</p>
+<p lang="en">Withdrawal records (with the number) for accounting and fraud prevention, and the hashed device ID, so a new account cannot be opened on that phone later. To have these removed write to <a href="mailto:sototaearn@gmail.com">sototaearn@gmail.com</a>. <a href="privacy.html">Privacy Policy</a>.</p>
+<p lang="bn">টাকা তোলার আবেদন অপেক্ষায় থাকলে আগে সেটির সিদ্ধান্ত হতে হবে।</p>
+<p lang="en">If a withdrawal request is still pending, it must be decided first.</p>
+</section>
+
+<section class="doc" id="app">
+<h2>লগইন করে মুছুন / Sign in to delete</h2>
+<div id="loginBox">
+  <button id="google" type="button">Google দিয়ে লগইন / Sign in with Google</button>
+  <p class="meta" style="text-align:center">অথবা / or</p>
+  <form id="emailForm">
+    <input id="email" type="email" placeholder="Email / ইমেইল" autocomplete="username" required>
+    <input id="password" type="password" placeholder="Password / পাসওয়ার্ড" autocomplete="current-password" required>
+    <button type="submit">ইমেইল দিয়ে লগইন / Sign in with email</button>
+  </form>
+</div>
+<div id="deleteBox" hidden>
+  <p>অ্যাকাউন্ট / Account: <b id="who"></b></p>
+  <label><input id="sure" type="checkbox" style="width:auto;min-height:0;margin-right:8px">আমি বুঝেছি, স্থায়ীভাবে মুছতে চাই / I understand, delete permanently</label>
+  <button id="delete" class="danger" type="button" disabled>স্থায়ীভাবে মুছুন / Delete permanently</button>
+  <button id="cancel" class="ghost" type="button">লগআউট / Sign out</button>
+</div>
+<div id="msg" class="msg" hidden></div>
+</section>
+
+<nav class="foot"><a href="privacy.html">প্রাইভেসি / Privacy</a><a href="terms.html">শর্তাবলী / Terms</a></nav>
+</main>
+<script type="module" src="delete.js"></script>
+</body>
+</html>

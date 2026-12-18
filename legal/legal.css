@@ -1,0 +1,23 @@
+:root{--bg:#f6f8f7;--card:#fff;--text:#1b1f2a;--mute:#5b6472;--line:#e1e6e3;--pri:#0b7a4b;--bad:#b42318;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1512;--card:#17201b;--text:#edf2ef;--mute:#9db0a6;--line:#27342d;--pri:#4cd69b;--bad:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,"Noto Sans Bengali","Hind Siliguri",sans-serif}
+main{max-width:760px;margin:auto;padding:16px 16px 64px}
+header{padding:20px 0 4px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.2rem;margin:1.6em 0 .3em}
+a{color:var(--pri)}.meta{color:var(--mute);font-size:.9rem}
+.lang{display:flex;gap:8px;margin:12px 0}
+.lang a{padding:6px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--card)}
+section.doc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px 18px;margin:12px 0}
+ul{padding-left:1.2em}li{margin:.25em 0}
+nav.foot{margin-top:24px;display:flex;gap:16px;flex-wrap:wrap}
+input,button{font:inherit;min-height:46px;border-radius:10px}
+input{width:100%;padding:9px 12px;border:1px solid var(--line);background:var(--bg);color:var(--text);margin:6px 0}
+button{padding:0 16px;border:0;background:var(--pri);color:#fff;font-weight:600;cursor:pointer;width:100%;margin:6px 0}
+@media (prefers-color-scheme:dark){button{color:#08100c}}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+button.danger{background:var(--bad);color:#fff}
+button:disabled{opacity:.55}
+[hidden]{display:none!important}
+.msg{padding:10px 12px;border-radius:10px;margin:10px 0;border:1px solid var(--line)}
+.msg.err{border-color:var(--bad);color:var(--bad)}
