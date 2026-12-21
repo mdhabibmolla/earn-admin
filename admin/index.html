@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sotota Earn Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <script>
+    // Runs before first paint so the page never flashes the wrong theme. app.js only calls cycleTheme().
+    (() => {
+      const media = matchMedia("(prefers-color-scheme: dark)");
+      const ORDER = ["system", "light", "dark"];
+      const root = document.documentElement;
+      const saved = () => { try { return localStorage.getItem("theme") || "system"; } catch { return "system"; } };
+      function apply() {
+        const pref = saved();
+        root.dataset.pref = pref;
+        root.dataset.theme = pref === "system" ? (media.matches ? "dark" : "light") : pref;
+      }
+      window.cycleTheme = () => {
+        const next = ORDER[(ORDER.indexOf(saved()) + 1) % ORDER.length];
+        try { next === "system" ? localStorage.removeItem("theme") : localStorage.setItem("theme", next); } catch {}
+        apply();
+      };
+      media.addEventListener("change", apply);
+      apply();
+    })();
+  </script>
+</head>
+<body>
+  <section id="boot" class="center-screen"><span class="spinner" role="status" aria-label="লোড হচ্ছে"></span></section>
+
+  <section id="login" class="center-screen" hidden>
+    <div class="card login">
+      <h1>Sotota Earn Admin</h1>
+      <button class="btn wide" id="google">Google দিয়ে লগইন</button>
+      <p class="hint center">অথবা</p>
+      <form id="emailForm">
+        <input id="email" type="email" placeholder="ইমেইল" autocomplete="username" required>
+        <input id="password" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password" required>
+        <button class="btn wide" type="submit">ইমেইল দিয়ে লগইন</button>
+      </form>
+      <button class="link" id="forgot" type="button">পাসওয়ার্ড ভুলে গেছেন?</button>
+      <div id="loginErr"></div>
+    </div>
+  </section>
+
+  <section id="denied" class="center-screen" hidden>
+    <div class="card login">
+      <h2>এই অ্যাকাউন্ট অ্যাডমিন নয়</h2>
+      <p>Firebase Console → Firestore → <b>admins</b> কালেকশনে নিচের UID নামে একটি ডকুমেন্ট বানান (একটি ফিল্ড: <code>role</code> = <code>admin</code>), তারপর রিফ্রেশ করুন।</p>
+      <p class="mono box" id="myUid"></p>
+      <div class="row"><button class="btn" id="copyUid" data-icon="copy">UID কপি</button><button class="btn ghost logout" data-icon="logout">লগআউট</button></div>
+    </div>
+  </section>
+
+  <div id="shell" hidden>
+    <header class="top">
+      <button id="menu" class="icon-btn" aria-label="মেনু" aria-controls="nav" aria-expanded="false" data-icon="menu"></button>
+      <h1 id="title"></h1>
+      <button id="sound" class="icon-btn"></button>
+      <button id="theme" class="icon-btn"></button>
+      <button class="btn ghost small logout" data-icon="logout">লগআউট</button>
+    </header>
+    <nav id="nav" aria-label="প্রধান মেনু"></nav>
+    <div id="scrim"></div>
+    <main id="main"></main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
